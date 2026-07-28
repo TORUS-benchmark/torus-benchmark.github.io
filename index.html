@@ -17,6 +17,9 @@
     font-family:Georgia,"Times New Roman",serif; font-size:18px; line-height:1.6;}
   .wrap{max-width:900px; margin:0 auto; padding:56px 24px 96px}
   h1{font-size:29px; line-height:1.28; text-align:center; margin:0 0 8px; font-weight:700}
+  .titlerow{display:flex; align-items:center; justify-content:center; gap:18px; margin:0 0 8px; flex-wrap:wrap}
+  .titlerow h1{margin:0}
+  .logo{border-radius:50%; flex:0 0 auto; box-shadow:0 3px 14px rgba(70,45,150,.28); display:block}
   .sub{text-align:center; color:var(--muted); font-size:18px; margin:0 auto 26px; max-width:700px}
   .authors{text-align:center; font-size:18px; margin:14px 0 2px; color:#333}
   .affil{text-align:center; color:var(--muted); font-size:15px; margin:2px 0 6px}
@@ -159,7 +162,10 @@
 </div></div>
 <div class="wrap">
 
-  <h1>TORUS: A Test of Rendering-Understanding<br>Self-Coherence for Unified Audio Models</h1>
+  <div class="titlerow">
+    <img class="logo" src="assets/torus_logo.png" width="82" height="82" alt="TORUS logo">
+    <h1>TORUS: A Test of Rendering-Understanding<br>Self-Coherence for Unified Audio Models</h1>
+  </div>
 
   <h2 id="abstract">Abstract</h2>
   <p class="lead abstract-body">Unified audio models that can both understand and generate audio are proliferating, yet a basic question goes unasked: do a model's two heads agree about the same audio? Current practice grades understanding, generation, and editing in isolation on separate benchmarks, and never checks whether a model can make sense of its own generations. We present TORUS, the first self-coherence test for audio-native unified models. TORUS comprises 48 three-stage self-coherence tests carrying 432 six-option questions spanning speech, sound, and music across five task families. Each test runs a model through generation, an edit, and a counterfactual edit, and after every stage the same model answers spec-keyed questions about its own clip - with only the audio in context. We evaluate five open unified models alongside a Cascaded Baseline of state-of-the-art specialist generation, editing, and understanding models. The best unified model answers 50.5 percent of questions against the baseline's 63.2 percent and a 16.7 percent chance floor. Models degrade once editing begins and struggle most on physical causality. Our results reveal a general lack of self-coherence across audio models, unified and specialist alike, and position self-coherence as an essential test for future audio systems.</p>
