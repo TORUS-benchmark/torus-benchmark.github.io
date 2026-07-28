@@ -153,15 +153,65 @@
   .chart-wrap{margin-bottom:34px}
   @media (max-width:640px){ .plot{gap:12px} .bar{width:9px} }
   @media (max-width:720px){ .scene{grid-template-columns:1fr} table.audio audio{width:150px} }
+
+  /* ---- coverage triptych ---- */
+  .triptych{display:grid; grid-template-columns:1fr 1.05fr 1fr; gap:20px; align-items:center; margin:16px 0 6px}
+  .tcol{display:flex; flex-direction:column; align-items:center}
+  .tmid{padding:0 4px}
+  .tmain{width:100%; max-width:300px; height:auto; display:block}
+  .tcap{font-family:-apple-system,Helvetica,Arial,sans-serif; font-size:12.5px; letter-spacing:.4px; color:var(--muted); text-transform:uppercase; margin-bottom:8px; text-align:center}
+  .donutbox{position:relative; width:190px; height:190px}
+  .donut{width:190px; height:190px}
+  .donut .seg{stroke-dashoffset:var(--d)}
+  .triptych.on .donut .seg{stroke-dashoffset:0}
+  .dctr{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none}
+  .dnum{font-size:30px; font-weight:800; color:var(--ink); line-height:1}
+  .dlab{font-size:12px; color:var(--muted); font-family:-apple-system,Helvetica,Arial,sans-serif; letter-spacing:.5px}
+  .dlegend{list-style:none; padding:0; margin:13px 0 0; font-family:-apple-system,Helvetica,Arial,sans-serif; font-size:12.5px; width:100%; max-width:236px}
+  .dlegend li{display:flex; align-items:center; gap:7px; margin:3px 0; line-height:1.3}
+  .dlegend i{width:11px; height:11px; border-radius:3px; flex:0 0 auto}
+  .dlegend .lg-n{color:var(--ink)}
+  .dlegend .lg-v{margin-left:auto; color:var(--muted); white-space:nowrap}
+  .dlegend .lg-v em{color:var(--ink); font-style:normal; font-weight:700; margin-left:3px}
+  /* ---- human eval ---- */
+  .hfig{display:grid; grid-template-columns:0.82fr 1.25fr; gap:28px; align-items:start; margin:14px 0 6px}
+  .waxis-t,.maxt{font-family:-apple-system,Helvetica,Arial,sans-serif; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
+  .waxis-t{margin-bottom:12px}
+  .wplot{position:relative; height:280px; margin-left:34px; border-left:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .wgl{position:absolute; left:0; right:0; height:0; border-top:1px dashed #eee}
+  .wgl span{position:absolute; left:-30px; top:-8px; font-size:11px; color:var(--muted); font-family:-apple-system,Helvetica,Arial,sans-serif}
+  .wchance{position:absolute; left:0; right:0; height:0; border-top:1.5px dashed #c09a86}
+  .wchance span{position:absolute; right:2px; top:-15px; font-size:10.5px; color:#a5745c; font-family:-apple-system,Helvetica,Arial,sans-serif}
+  .wbars{position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:space-around; padding:0 4px}
+  .wgrp{display:flex; flex-direction:column; align-items:center; flex:1}
+  .wbar-wrap{height:280px; display:flex; align-items:flex-end; width:100%; justify-content:center}
+  .wbar{width:62%; max-width:34px; height:0; border-radius:3px 3px 0 0; position:relative; transition:height .9s cubic-bezier(.2,.7,.2,1)}
+  .hfig.on .wbar{height:var(--h)}
+  .wval{position:absolute; top:-18px; left:-8px; right:-8px; text-align:center; font-size:12px; font-weight:700; color:var(--ink); opacity:0; transition:opacity .4s ease .5s; font-family:-apple-system,Helvetica,Arial,sans-serif}
+  .hfig.on .wval{opacity:1}
+  .wlab{margin-top:6px; font-size:11.5px; color:var(--muted); font-family:-apple-system,Helvetica,Arial,sans-serif}
+  .matrix{overflow-x:auto}
+  .mgrid{display:grid; grid-template-columns:auto repeat(6,1fr); gap:4px; min-width:430px}
+  .mcell{display:flex; align-items:center; justify-content:center; font-family:-apple-system,Helvetica,Arial,sans-serif; font-size:13px; border-radius:4px; aspect-ratio:1/1}
+  .mhead{font-size:11.5px; color:var(--muted); aspect-ratio:auto; font-weight:600}
+  .mtop{align-items:flex-end; padding-bottom:3px}
+  .mleft{justify-content:flex-end; padding-right:7px}
+  .mcorner{aspect-ratio:auto}
+  .mdiag{background:repeating-linear-gradient(45deg,#f4f4f6,#f4f4f6 5px,#ececf0 5px,#ececf0 10px)}
+  .mval{background:var(--bg); color:var(--tc); font-weight:700; opacity:0; transform:scale(.86); transition:opacity .45s ease, transform .45s cubic-bezier(.3,.8,.3,1)}
+  .hfig.on .mval{opacity:1; transform:scale(1)}
+  .maxt{text-align:center; margin-top:9px}
+  @media (max-width:760px){ .triptych{grid-template-columns:1fr; gap:26px} .hfig{grid-template-columns:1fr; gap:30px} .tmain{max-width:240px} }
 </style>
 </head>
 <body>
 <div class="topnav"><div class="inner">
   <span class="brand">TORUS</span>
   <a href="#abstract">Overview</a>
-  <a href="#types">Audio types</a>
+  <a href="#coverage">Coverage</a>
   <a href="#families">Task families</a>
   <a href="#results">Results</a>
+  <a href="#human">Human study</a>
 </div></div>
 <div class="wrap">
 
@@ -172,6 +222,25 @@
 
   <h2 id="abstract">Abstract</h2>
   <p class="lead abstract-body">Unified audio models that can both understand and generate audio are proliferating, yet a basic question goes unasked: do a model's two heads agree about the same audio? Current practice grades understanding, generation, and editing in isolation on separate benchmarks, and never checks whether a model can make sense of its own generations. We present TORUS, the first self-coherence test for audio-native unified models. TORUS comprises 48 three-stage self-coherence tests carrying 432 six-option questions spanning speech, sound, and music across five task families. Each test runs a model through generation, an edit, and a counterfactual edit, and after every stage the same model answers spec-keyed questions about its own clip - with only the audio in context. We evaluate five open unified models alongside a Cascaded Baseline of state-of-the-art specialist generation, editing, and understanding models. The best unified model answers 50.5 percent of questions against the baseline's 63.2 percent and a 16.7 percent chance floor. Models degrade once editing begins and struggle most on physical causality. Our results reveal a general lack of self-coherence across audio models, unified and specialist alike, and position self-coherence as an essential test for future audio systems.</p>
+
+  <h2 id="coverage">What TORUS covers</h2>
+  <p class="lead" style="text-align:center;max-width:680px;margin:0 auto 6px">A balanced probe: 48 three-stage tests split evenly across speech, sound, and music, carrying 432 six-option questions across five task families.</p>
+  <div class="triptych" id="triptych">
+    <div class="tcol">
+      <div class="tcap">48 tests by audio type</div>
+      <div class="donutbox"><svg class="donut" viewBox="0 0 120 120" role="img"><circle cx="60" cy="60" r="44" fill="none" stroke="#eef0f3" stroke-width="22"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#9b56d6" stroke-width="22" stroke-dasharray="92.153 184.307" transform="rotate(-90.000 60 60)" style="--d:92.153;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.10s"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#4ea3ef" stroke-width="22" stroke-dasharray="92.153 184.307" transform="rotate(30.000 60 60)" style="--d:92.153;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.26s"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#3a34c0" stroke-width="22" stroke-dasharray="92.153 184.307" transform="rotate(150.000 60 60)" style="--d:92.153;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.42s"></circle></svg><div class="dctr"><div class="dnum">48</div><div class="dlab">tests</div></div></div>
+      <ul class="dlegend"><li><i style="background:#9b56d6"></i><span class="lg-n">Speech</span><span class="lg-v">16 tests <em>33%</em></span></li><li><i style="background:#4ea3ef"></i><span class="lg-n">Sound</span><span class="lg-v">16 tests <em>33%</em></span></li><li><i style="background:#3a34c0"></i><span class="lg-n">Music</span><span class="lg-v">16 tests <em>33%</em></span></li></ul>
+    </div>
+    <div class="tcol tmid">
+      <img class="tmain" src="assets/torus_main.png" alt="TORUS">
+    </div>
+    <div class="tcol">
+      <div class="tcap">432 questions by task family</div>
+      <div class="donutbox"><svg class="donut" viewBox="0 0 120 120" role="img"><circle cx="60" cy="60" r="44" fill="none" stroke="#eef0f3" stroke-width="22"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#c9a63a" stroke-width="22" stroke-dasharray="40.317 236.143" transform="rotate(-90.000 60 60)" style="--d:40.317;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.10s"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#c8493a" stroke-width="22" stroke-dasharray="34.558 241.903" transform="rotate(-37.500 60 60)" style="--d:34.558;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.26s"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#db93a8" stroke-width="22" stroke-dasharray="57.596 218.864" transform="rotate(7.500 60 60)" style="--d:57.596;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.42s"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#e0913c" stroke-width="22" stroke-dasharray="86.394 190.066" transform="rotate(82.500 60 60)" style="--d:86.394;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.58s"></circle><circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="#a32a4c" stroke-width="22" stroke-dasharray="57.596 218.864" transform="rotate(195.000 60 60)" style="--d:57.596;transition:stroke-dashoffset .95s cubic-bezier(.34,.02,.2,1) 0.74s"></circle></svg><div class="dctr"><div class="dnum">432</div><div class="dlab">questions</div></div></div>
+      <ul class="dlegend"><li><i style="background:#c9a63a"></i><span class="lg-n">Source composition</span><span class="lg-v">63 q <em>15%</em></span></li><li><i style="background:#c8493a"></i><span class="lg-n">Physical causality</span><span class="lg-v">54 q <em>12%</em></span></li><li><i style="background:#db93a8"></i><span class="lg-n">Scene acoustics</span><span class="lg-v">90 q <em>21%</em></span></li><li><i style="background:#e0913c"></i><span class="lg-n">Temporal ordering</span><span class="lg-v">135 q <em>31%</em></span></li><li><i style="background:#a32a4c"></i><span class="lg-n">Interaction & congruence</span><span class="lg-v">90 q <em>21%</em></span></li></ul>
+    </div>
+  </div>
+
 
 
   <h2>Five task families</h2>
@@ -327,6 +396,14 @@
     <li><b>The weakness is not specific to unified models.</b> <span class="d">Even the specialist baseline stops well short of reliability and generates the wrong modality roughly 40 percent of the time.</span></li>
   </ul>
 
+  <h2 id="human">Human listening study</h2>
+  <p class="lead" style="max-width:720px">A blind pairwise A/B preference study over the models' generation heads. Seven raters judged 315 same-prompt comparisons (21 per model pair). Two unified models are preferred over the specialist Cascaded Baseline by ear, even though they trail it on self-coherence.</p>
+  <div class="hfig" id="hfig">
+    <div class="winplot" id="winplot"><div class="waxis-t">Overall win rate (%)</div><div class="wplot"><div class="wgl" style="bottom:0.0%"><span>0</span></div><div class="wgl" style="bottom:33.3%"><span>20</span></div><div class="wgl" style="bottom:66.7%"><span>40</span></div><div class="wgl" style="bottom:100.0%"><span>60</span></div><div class="wchance" style="bottom:83.3%"><span>chance 50</span></div><div class="wbars"><div class="wgrp"><div class="wbar-wrap"><div class="wbar" style="--h:77.83%;background:#23252A;transition-delay:0.00s"><span class="wval">46.7</span></div></div><div class="wlab">Casc</div></div><div class="wgrp"><div class="wbar-wrap"><div class="wbar" style="--h:90.50%;background:#305EA5;transition-delay:0.12s"><span class="wval">54.3</span></div></div><div class="wlab">A-Omni</div></div><div class="wgrp"><div class="wbar-wrap"><div class="wbar" style="--h:85.67%;background:#6A932A;transition-delay:0.24s"><span class="wval">51.4</span></div></div><div class="wlab">A-30B</div></div><div class="wgrp"><div class="wbar-wrap"><div class="wbar" style="--h:63.50%;background:#99BD53;transition-delay:0.36s"><span class="wval">38.1</span></div></div><div class="wlab">A-2B</div></div><div class="wgrp"><div class="wbar-wrap"><div class="wbar" style="--h:52.33%;background:#80359B;transition-delay:0.48s"><span class="wval">31.4</span></div></div><div class="wlab">UA-2</div></div><div class="wgrp"><div class="wbar-wrap"><div class="wbar" style="--h:52.33%;background:#CF4D7E;transition-delay:0.60s"><span class="wval">31.4</span></div></div><div class="wlab">UIO2</div></div></div></div></div>
+    <div class="matrix" id="matrix"><div class="mgrid"><div class="mcell mhead mcorner"></div><div class="mcell mhead mtop">Casc</div><div class="mcell mhead mtop">A-Omni</div><div class="mcell mhead mtop">A-30B</div><div class="mcell mhead mtop">A-2B</div><div class="mcell mhead mtop">UA-2</div><div class="mcell mhead mtop">UIO2</div><div class="mcell mhead mleft">Casc</div><div class="mcell mdiag"></div><div class="mcell mval" style="--bg:rgb(162,138,185);--tc:#26242b;transition-delay:0.04s" data-v="47.6"><span>47.6</span></div><div class="mcell mval" style="--bg:rgb(171,150,192);--tc:#26242b;transition-delay:0.09s" data-v="42.9"><span>42.9</span></div><div class="mcell mval" style="--bg:rgb(180,162,199);--tc:#26242b;transition-delay:0.14s" data-v="38.1"><span>38.1</span></div><div class="mcell mval" style="--bg:rgb(124,92,156);--tc:#fff;transition-delay:0.18s" data-v="66.7"><span>66.7</span></div><div class="mcell mval" style="--bg:rgb(180,162,199);--tc:#26242b;transition-delay:0.22s" data-v="38.1"><span>38.1</span></div><div class="mcell mhead mleft">A-Omni</div><div class="mcell mval" style="--bg:rgb(171,150,192);--tc:#26242b;transition-delay:0.04s" data-v="42.9"><span>42.9</span></div><div class="mcell mdiag"></div><div class="mcell mval" style="--bg:rgb(162,138,185);--tc:#26242b;transition-delay:0.14s" data-v="47.6"><span>47.6</span></div><div class="mcell mval" style="--bg:rgb(134,103,163);--tc:#fff;transition-delay:0.18s" data-v="61.9"><span>61.9</span></div><div class="mcell mval" style="--bg:rgb(171,150,192);--tc:#26242b;transition-delay:0.22s" data-v="42.9"><span>42.9</span></div><div class="mcell mval" style="--bg:rgb(106,68,142);--tc:#fff;transition-delay:0.27s" data-v="76.2"><span>76.2</span></div><div class="mcell mhead mleft">A-30B</div><div class="mcell mval" style="--bg:rgb(162,138,185);--tc:#26242b;transition-delay:0.09s" data-v="47.6"><span>47.6</span></div><div class="mcell mval" style="--bg:rgb(190,173,206);--tc:#26242b;transition-delay:0.14s" data-v="33.3"><span>33.3</span></div><div class="mcell mdiag"></div><div class="mcell mval" style="--bg:rgb(162,138,185);--tc:#26242b;transition-delay:0.22s" data-v="47.6"><span>47.6</span></div><div class="mcell mval" style="--bg:rgb(106,68,142);--tc:#fff;transition-delay:0.27s" data-v="76.2"><span>76.2</span></div><div class="mcell mval" style="--bg:rgb(152,127,177);--tc:#fff;transition-delay:0.32s" data-v="52.4"><span>52.4</span></div><div class="mcell mhead mleft">A-2B</div><div class="mcell mval" style="--bg:rgb(190,173,206);--tc:#26242b;transition-delay:0.14s" data-v="33.3"><span>33.3</span></div><div class="mcell mval" style="--bg:rgb(208,197,220);--tc:#26242b;transition-delay:0.18s" data-v="23.8"><span>23.8</span></div><div class="mcell mval" style="--bg:rgb(199,185,213);--tc:#26242b;transition-delay:0.22s" data-v="28.6"><span>28.6</span></div><div class="mcell mdiag"></div><div class="mcell mval" style="--bg:rgb(180,162,199);--tc:#26242b;transition-delay:0.32s" data-v="38.1"><span>38.1</span></div><div class="mcell mval" style="--bg:rgb(124,92,156);--tc:#fff;transition-delay:0.36s" data-v="66.7"><span>66.7</span></div><div class="mcell mhead mleft">UA-2</div><div class="mcell mval" style="--bg:rgb(190,173,206);--tc:#26242b;transition-delay:0.18s" data-v="33.3"><span>33.3</span></div><div class="mcell mval" style="--bg:rgb(152,127,177);--tc:#fff;transition-delay:0.22s" data-v="52.4"><span>52.4</span></div><div class="mcell mval" style="--bg:rgb(255,255,255);--tc:#26242b;transition-delay:0.27s" data-v="0.0"><span>0.0</span></div><div class="mcell mval" style="--bg:rgb(171,150,192);--tc:#26242b;transition-delay:0.32s" data-v="42.9"><span>42.9</span></div><div class="mcell mdiag"></div><div class="mcell mval" style="--bg:rgb(199,185,213);--tc:#26242b;transition-delay:0.40s" data-v="28.6"><span>28.6</span></div><div class="mcell mhead mleft">UIO2</div><div class="mcell mval" style="--bg:rgb(171,150,192);--tc:#26242b;transition-delay:0.22s" data-v="42.9"><span>42.9</span></div><div class="mcell mval" style="--bg:rgb(255,255,255);--tc:#26242b;transition-delay:0.27s" data-v="0.0"><span>0.0</span></div><div class="mcell mval" style="--bg:rgb(162,138,185);--tc:#26242b;transition-delay:0.32s" data-v="47.6"><span>47.6</span></div><div class="mcell mval" style="--bg:rgb(218,208,227);--tc:#26242b;transition-delay:0.36s" data-v="19.0"><span>19.0</span></div><div class="mcell mval" style="--bg:rgb(162,138,185);--tc:#26242b;transition-delay:0.40s" data-v="47.6"><span>47.6</span></div><div class="mcell mdiag"></div></div><div class="maxt">Opponent model &rarr;</div></div>
+  </div>
+  <p class="foot">Left: overall win rate, non-tie preference share per model, dashed line marks the 50% chance level. Right: head-to-head win rate, row model versus column opponent, darker means the row model won more often. Inter-rater reliability on decisive judgments was moderate (Fleiss &kappa; = 0.377, Krippendorff &alpha; = 0.429, 71.9% raw agreement). Audio-Omni (54.3%) and Audex-30B (51.4%) both clear the Cascaded Baseline (46.7%): generative fidelity does not track self-coherence.</p>
+
   <h2>Scope and honesty</h2>
   <p>TORUS is balanced by design at 16 tests per audio type. The Cascaded Baseline is not sold as a ceiling: unified models see broader data and share representations, so the expectation is that they should ultimately surpass cascades of specialists. The coupled construction gate is a diagnostic, not a calibrated filter - flagged-and-repaired questions are retained after human verification, with flags shipped as provenance. The question bank is human-verified. All tests are English-only, and findings are bounded by the five subjects and the specialist pool available at run time.</p>
 
@@ -374,6 +451,12 @@
       if(a !== e.target) a.pause();
     });
   }, true);
+
+  // reveal-on-scroll for coverage donuts and human-eval figure
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io2.unobserve(e.target); } });
+  },{threshold:0.18});
+  document.querySelectorAll('.triptych,.hfig').forEach(function(el){ io2.observe(el); });
 </script>
 </body>
 </html>
