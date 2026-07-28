@@ -358,6 +358,13 @@
     es.forEach(function(e){ if(e.isIntersecting){ playChart(e.target); io.unobserve(e.target); } });
   },{threshold:0.25});
   document.querySelectorAll('.chart').forEach(function(c){ io.observe(c); });
+
+  // Only one clip plays at a time: pause all others when one starts.
+  document.addEventListener('play', function(e){
+    document.querySelectorAll('audio').forEach(function(a){
+      if(a !== e.target) a.pause();
+    });
+  }, true);
 </script>
 </body>
 </html>
